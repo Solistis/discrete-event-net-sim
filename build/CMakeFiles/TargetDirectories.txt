@@ -1,0 +1,3 @@
+C:/Users/marti/Desktop/discrete-event-net-sim/build/CMakeFiles/discrete-event-net-sim.dir
+C:/Users/marti/Desktop/discrete-event-net-sim/build/CMakeFiles/ALL_BUILD.dir
+C:/Users/marti/Desktop/discrete-event-net-sim/build/CMakeFiles/ZERO_CHECK.dir

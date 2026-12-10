@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <CustomBuild Include="C:\Users\marti\Desktop\discrete-event-net-sim\build\CMakeFiles\94e1f7a8798ca478ebc8e2736008ee76\generate.stamp.rule">
+      <Filter>CMake Rules</Filter>
+    </CustomBuild>
+  </ItemGroup>
+  <ItemGroup>
+    <Filter Include="CMake Rules">
+      <UniqueIdentifier>{C2613CFB-FDE3-3916-AC92-3B06F2166411}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+</Project>

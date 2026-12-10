@@ -31,19 +31,12 @@ struct EarlierEventFirst {
     }
 };
 
-
-int main() {
+void runSimulation(const std::vector<Reading>& readings) {
     const int transmissionTimeMs = 10;
     int linkFreeAtMs = 0;
     int nextSequence = 0;
     int totalWaitMs = 0;
     int maxWaitMs = 0;
-
-    std::vector<Reading> readings{
-        {'A', 0},
-        {'B', 5},
-        {'C', 10}
-    };
 
     std::priority_queue<Event, std::vector<Event>, EarlierEventFirst> events;
 
@@ -82,28 +75,16 @@ int main() {
     }
     std::cout << "total wait time: " << totalWaitMs << std::endl;
     std::cout << "Max wait time: " << maxWaitMs << std::endl;
+}
 
-    // std::vector<Event> events;
+int main() {
+    std::cout << "All readings ready at once\n";
+    runSimulation({{'A', 0}, {'B', 0}, {'C', 0}});
 
-    // for(const Reading& reading : readings) {
-    //     events.push_back({
-    //         reading.readyAtMs,
-    //         EventType::Ready,
-    //         reading.sensorId
-    //     });
+    std::cout << "\nStaggering readings\n";
+    runSimulation({{'A', 0}, {'B', 5}, {'C', 10}});
 
-    //     std::cout << "Sensor " << reading.sensorId << " is ready at " << reading.readyAtMs << " ms\n";
+    std::cout << "\nOut of order Readings\n";
+    runSimulation({{'A', 10}, {'B', 5}, {'C', 15}});
 
-    //     const int startAtMs = std::max(reading.readyAtMs, linkFreeAtMs);
-    //     const int arrivalAtMs = startAtMs + transmissionTimeMs;
-    //     const int waitMs = startAtMs - reading.readyAtMs;
-
-    //     linkFreeAtMs = arrivalAtMs;
-
-    //     std::cout << "Sensor: " << reading.sensorId << "\tStarts: " << startAtMs << "\tArrives: " << arrivalAtMs << "\tWaits: " << waitMs << std::endl;
-    // }
-
-    // for(const Event& event : events) {
-    //     std::cout << "Ready event for sensor " << event.sensorId << " at " << event.timeMs << " ms\n";
-    // }
 }
